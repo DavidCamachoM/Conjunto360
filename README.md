@@ -34,6 +34,8 @@ Conjunto360/
 
 2. **Frontend**: abrir `frontend/index.html` en el navegador (o con la extensión *Live Server* de VS Code).
 
+> Demo del frontend en GitHub Pages: https://davidcamachom.github.io/Conjunto360/ (solo muestra las páginas; para iniciar sesión o registrarse el API debe estar corriendo en local, en `http://localhost:3000`).
+
 ### Usuarios de prueba
 
 - Administrador: usuario `admin`, contraseña `admin123` (se crea automáticamente).
