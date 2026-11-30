@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Residente — Conjunto360</title>
+  <link rel="icon" href="logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #f5f6fa;
+      color: #1e293b;
+    }
+    .topbar {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .brand-greeting {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0.1rem 0 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .page {
+      max-width: 1040px;
+      margin: 1.75rem auto;
+      padding: 0 1.25rem 2.5rem;
+    }
+    .invoice-card {
+      background: linear-gradient(120deg, #4f46e5 0%, #7e22ce 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.22);
+      margin-bottom: 1.75rem;
+    }
+    .invoice-amount {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+    }
+    .invoice-inner {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+    }
+    .invoice-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .invoice-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .due-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    .pse-btn {
+      width: 100%;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .quick-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+    }
+    .quick-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .icon-blue { background: #e0e7ff; color: #4f46e5; }
+    .icon-green { background: #d1fae5; color: #059669; }
+    .icon-gray { background: #e2e8f0; color: #334155; }
+    .news-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .news-header h2 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+    }
+    .news-header a {
+      color: #4f46e5;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .news-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid #ef4444;
+    }
+    .news-card.evento {
+      border-left-color: #6366f1;
+    }
+    .news-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .date-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      text-align: center;
+      min-width: 54px;
+    }
+    .date-month {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .date-day {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+    .tag-alerta { background: #ea580c; }
+    .tag-evento { background: #4f46e5; }
+    .news-title {
+      margin: 0 0 0.2rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .news-desc {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .news-time {
+      color: #64748b;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-sub">PORTAL RESIDENTE</div>
+      <h1 class="brand-greeting">Hola, <span id="nombre-usuario">Juan</span></h1>
+    </div>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="residente-inicio.html">Inicio</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#parking">Parking</a>
+      <a href="#pqrs">PQRS</a>
+      <a href="#noticias">Noticias</a>
+    </nav>
+
+    <a href="index.html" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">
+      <i class="fa-solid fa-power-off"></i>
+    </a>
+  </header>
+
+  <main class="page">
+    <section id="pagos" class="invoice-card">
+      <div class="invoice-amount">$250.000</div>
+      <div class="invoice-inner">
+        <div class="invoice-meta">
+          <span class="invoice-label">FACTURA NOVIEMBRE</span>
+          <span class="due-badge">Vence: 30 Nov</span>
+        </div>
+        <button type="button" class="pse-btn" onclick="alert('Redirigiendo a pasarela PSE...')">
+          <i class="fa-regular fa-credit-card"></i>
+          Pagar con PSE
+        </button>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="Accesos rápidos">
+      <a id="reservas" href="#reservas" class="quick-card">
+        <span class="quick-icon icon-blue"><i class="fa-regular fa-calendar"></i></span>
+        <span>Reservar</span>
+      </a>
+      <a id="pqrs" href="#pqrs" class="quick-card">
+        <span class="quick-icon icon-blue"><i class="fa-regular fa-file-lines"></i></span>
+        <span>PQRS</span>
+      </a>
+      <a id="parking" href="#parking" class="quick-card">
+        <span class="quick-icon icon-gray"><i class="fa-solid fa-p"></i></span>
+        <span>Parking</span>
+      </a>
+      <a href="#porteria" class="quick-card">
+        <span class="quick-icon icon-green"><i class="fa-solid fa-phone"></i></span>
+        <span>Portería</span>
+      </a>
+    </section>
+
+    <section id="noticias" aria-label="Novedades Recientes">
+      <div class="news-header">
+        <h2>Novedades Recientes</h2>
+        <a href="#noticias">Ver Todo</a>
+      </div>
+
+      <article class="news-card">
+        <div class="news-left">
+          <div class="date-box">
+            <span class="date-month">NOV</span>
+            <span class="date-day">19</span>
+          </div>
+          <div>
+            <span class="tag tag-alerta">ALERTA</span>
+            <h3 class="news-title">Corte de Agua</h3>
+            <p class="news-desc">Mantenimiento programado mañana 8am - 12pm.</p>
+          </div>
+        </div>
+        <span class="news-time">Hace 1h</span>
+      </article>
+
+      <article class="news-card evento">
+        <div class="news-left">
+          <div class="date-box">
+            <span class="date-month">NOV</span>
+            <span class="date-day">19</span>
+          </div>
+          <div>
+            <span class="tag tag-evento">EVENTO</span>
+            <h3 class="news-title">Decoración Navideña</h3>
+            <p class="news-desc">Invitamos a decorar las fachadas.</p>
+          </div>
+        </div>
+        <span class="news-time">Ayer</span>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const usuarioGuardado = localStorage.getItem('usuarioConjunto360');
+      const elementoNombre = document.getElementById('nombre-usuario');
+      if (usuarioGuardado && elementoNombre) {
+        elementoNombre.textContent = usuarioGuardado;
+      }
+    });
+  </script>
+</body>
+</html>

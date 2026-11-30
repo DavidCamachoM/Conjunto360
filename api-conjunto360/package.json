@@ -1,0 +1,14 @@
+{
+  "name": "api-conjunto360",
+  "version": "1.0.0",
+  "description": "API de autenticación y gestión de usuarios para Conjunto360",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}
