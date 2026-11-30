@@ -36,6 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const estado = document.createElement('p');
   estado.id = 'estado-auth';
+  estado.setAttribute('role', 'status');
+  estado.setAttribute('aria-live', 'polite');
   form.appendChild(estado);
 
   // Botón "Registrarme" (se agrega junto al botón de iniciar sesión)
@@ -44,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   botonRegistro.id = 'btn-registro';
   botonRegistro.textContent = 'Registrarme';
   botonRegistro.className = 'btn w';
-  botonRegistro.style.cssText = 'padding:1rem;font-size:1.125rem;margin-top:.75rem;background:transparent;border:2px solid currentColor';
+  botonRegistro.style.cssText = 'padding:1rem;font-size:1.125rem;margin-top:.75rem;background:#fff;color:#4338ca;border:2px solid #4338ca;box-shadow:none';
   const botonLogin = form.querySelector('button[type="submit"]');
   if (botonLogin) botonLogin.insertAdjacentElement('afterend', botonRegistro);
   else form.appendChild(botonRegistro);
