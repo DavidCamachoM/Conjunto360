@@ -1,46 +1,306 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conjunto360</title>
-  <link rel="icon" href="logo.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenido - Conjunto360</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #eef2ff 0%, #e0e7ff 45%, #ede9fe 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #111827;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 920px;
+      min-height: 540px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 25px 60px rgba(79, 70, 229, 0.14);
+    }
+
+    .form-side {
+      padding: 48px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    }
+
+    .form-side h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 6px;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #111827;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input::placeholder {
+      color: #9ca3af;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background: #4338ca;
+    }
+
+    .demo-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-demo {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #f9fafb;
+      color: #4b5563;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-demo:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .error-text {
+      color: #dc2626;
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 16px;
+    }
+
+    .brand-side {
+      background: linear-gradient(160deg, #543df8 0%, #4832e5 55%, #3c26d4 100%);
+      color: #ffffff;
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .version-pill {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .brand-side h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 820px) {
+      .auth-card { grid-template-columns: 1fr; }
+      .form-side { padding: 36px 28px; }
+      .brand-side { padding: 36px 28px; min-height: 220px; }
+      .brand-side h2 { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="login">
-    <div class="blob"></div>
-    <div class="lp fade">
-      <div class="lf">
-        <div class="logo"><i class="fa-solid fa-city"></i></div>
-        <h1>Bienvenido</h1>
-        <p class="mut" style="font-size:1.125rem;font-weight:500;margin-bottom:2rem">Plataforma Integral Conjunto360</p>
-        <form id="form-login">
-          <div class="f">
-            <label class="l" for="usuario">Usuario</label>
-            <input id="usuario" name="usuario" type="text" class="in" placeholder="Ej: Apto 101" required>
-          </div>
-          <div class="f">
-            <label class="l" for="password">Contraseña</label>
-            <input id="password" name="password" type="password" class="in" placeholder="••••••••" required>
-          </div>
-          <button type="submit" class="btn w" style="padding:1rem;font-size:1.125rem">Iniciar Sesión</button>
-        </form>
-        <div class="demo">
-          <a class="i" href="residente-inicio.html">Residente Demo</a>
-          <a href="admin-dashboard.html">Admin Demo</a>
+  <main class="auth-card">
+    <section class="form-side">
+      <div class="logo-badge" aria-hidden="true">🏢</div>
+      <h1>Bienvenido</h1>
+      <p class="subtitle">Plataforma Integral Conjunto360</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="usuario">USUARIO</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder="Ej: Apto 101"
+            autocomplete="username"
+            required
+          />
         </div>
-      </div>
-      <div class="lr">
-        <div>
-          <div class="pill"><i class="fa-solid fa-star" style="color:#fde047"></i> Enterprise v5.0</div>
-          <h2>Comunidad,<br>Seguridad y Control.</h2>
+
+        <div class="field">
+          <label for="password">CONTRASEÑA</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
         </div>
-      </div>
-    </div>
-  </div>
-  <script src="js/auth.js"></script>
+
+        <button type="submit" class="btn-submit">Iniciar Sesión</button>
+
+        <div class="demo-row">
+          <button type="button" class="btn-demo" id="btnResidenteDemo">Residente Demo</button>
+          <button type="button" class="btn-demo" id="btnAdminDemo">Admin Demo</button>
+        </div>
+
+        <p class="error-text" id="errorText"></p>
+      </form>
+    </section>
+
+    <aside class="brand-side">
+      <span class="version-pill">★ Enterprise v5.0</span>
+      <h2>Comunidad,<br />Seguridad y<br />Control.</h2>
+    </aside>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:3000";
+
+    function guardarSesionLocal(nombreUsuario) {
+      localStorage.setItem("conjunto360_user", nombreUsuario);
+      localStorage.setItem("usuarioActual", nombreUsuario);
+      sessionStorage.setItem("conjunto360_user", nombreUsuario);
+      sessionStorage.setItem("usuarioActual", nombreUsuario);
+    }
+
+    async function autenticarYGuardar(username, password, rol = "residente") {
+      const limpio = String(username || "").trim();
+      const clave = String(password || "");
+      const errorEl = document.getElementById("errorText");
+      errorEl.textContent = "";
+
+      if (!limpio || !clave) {
+        errorEl.textContent = "Ingresa usuario y contraseña.";
+        return;
+      }
+
+      guardarSesionLocal(limpio);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: limpio, password: clave, rol })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok && data && data.error) {
+          errorEl.textContent = data.error;
+          return;
+        }
+        const usuarioConfirmado = (data && (data.username || (data.user && data.user.username))) || limpio;
+        guardarSesionLocal(usuarioConfirmado);
+        window.location.href = `residente-inicio.html?usuario=${encodeURIComponent(usuarioConfirmado)}`;
+      } catch {
+        // Si el backend no está ejecutándose en el puerto 3000, continúa con el usuario digitado
+        window.location.href = `residente-inicio.html?usuario=${encodeURIComponent(limpio)}`;
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      autenticarYGuardar(
+        document.getElementById("usuario").value,
+        document.getElementById("password").value,
+        "residente"
+      );
+    });
+
+    document.getElementById("btnResidenteDemo").addEventListener("click", function () {
+      document.getElementById("usuario").value = "Apto 101";
+      document.getElementById("password").value = "123456";
+      autenticarYGuardar("Apto 101", "123456", "residente");
+    });
+
+    document.getElementById("btnAdminDemo").addEventListener("click", function () {
+      document.getElementById("usuario").value = "Admin Conjunto360";
+      document.getElementById("password").value = "123456";
+      autenticarYGuardar("Admin Conjunto360", "123456", "admin");
+    });
+  </script>
 </body>
 </html>

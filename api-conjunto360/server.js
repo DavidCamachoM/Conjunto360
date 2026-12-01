@@ -1,110 +1,77 @@
-const express = require('express');
-const bcrypt = require('bcrypt');
-const cors = require('cors');
-const fs = require('fs');
-const path = require('path');
+const express = require("express");
+const cors = require("cors");
+const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
 
 const app = express();
 const PORT = 3000;
-const DB_FILE = path.join(__dirname, 'usuarios.json');
+const DB_PATH = path.join(__dirname, "usuarios.json");
 
-app.use(cors());
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
 function leerUsuarios() {
-  if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify([], null, 2));
+  if (!fs.existsSync(DB_PATH)) {
+    fs.writeFileSync(DB_PATH, "[]", "utf8");
+    return [];
   }
-  return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+  const contenido = fs.readFileSync(DB_PATH, "utf8").trim();
+  return contenido ? JSON.parse(contenido) : [];
 }
 
-function guardarUsuarios(usuarios) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(usuarios, null, 2));
+function guardarUsuarios(lista) {
+  fs.writeFileSync(DB_PATH, JSON.stringify(lista, null, 2), "utf8");
 }
 
-function ejecutarResetUsuarios() {
-  guardarUsuarios([]);
-  return {
-    mensaje: 'API reseteada: todos los usuarios guardados fueron eliminados',
-    usuarios: []
-  };
+function hashPassword(password) {
+  return crypto.createHash("sha256").update(String(password)).digest("hex");
 }
 
-// Registrar o guardar usuario con contraseña hasheada
-app.post('/api/usuarios', async (req, res) => {
-  try {
-    const { usuario, password } = req.body;
-
-    if (!usuario || !password) {
-      return res.status(400).json({ error: 'Ingresa usuario y contraseña' });
-    }
-
-    const usuarios = leerUsuarios();
-    const existente = usuarios.find((u) => u.usuario === usuario);
-
-    if (existente) {
-      return res.status(200).json({
-        mensaje: 'Usuario verificado correctamente',
-        usuario: existente.usuario,
-        password: '********'
-      });
-    }
-
-    const passwordHash = await bcrypt.hash(password, 10);
-    const nuevoUsuario = {
-      id: Date.now(),
-      usuario,
-      passwordHash,
-      creadoEn: new Date().toISOString()
-    };
-
-    usuarios.push(nuevoUsuario);
-    guardarUsuarios(usuarios);
-
-    return res.status(201).json({
-      mensaje: 'Usuario guardado correctamente',
-      usuario: nuevoUsuario.usuario,
-      password: '********'
-    });
-  } catch (error) {
-    return res.status(500).json({ error: 'Error al guardar el usuario' });
-  }
+app.get("/", (req, res) => {
+  res.json({ ok: true, mensaje: "API Conjunto360 activa" });
 });
 
-// Listar usuarios con contraseña filtrada/enmascarada
-app.get('/api/usuarios', (req, res) => {
-  const usuariosFiltrados = leerUsuarios().map((u) => ({
-    id: u.id,
-    usuario: u.usuario,
-    password: '********',
-    creadoEn: u.creadoEn
-  }));
-  res.json(usuariosFiltrados);
-});
+app.post("/api/auth/login", (req, res) => {
+  const username = String((req.body && req.body.username) || "").trim();
+  const password = String((req.body && req.body.password) || "");
+  const rol = String((req.body && req.body.rol) || "residente").trim();
 
-// Eliminar un usuario específico
-app.delete('/api/usuarios/:usuario', (req, res) => {
-  const usuarioObjetivo = req.params.usuario;
+  if (!username || !password) {
+    return res.status(400).json({ error: "Falta usuario o contraseña" });
+  }
+
   const usuarios = leerUsuarios();
-  const filtrados = usuarios.filter((u) => u.usuario !== usuarioObjetivo);
+  const passwordHash = hashPassword(password);
+  const existente = usuarios.find(
+    (u) => u.username.toLowerCase() === username.toLowerCase()
+  );
 
-  if (filtrados.length === usuarios.length) {
-    return res.status(404).json({ error: 'Usuario no encontrado' });
+  if (existente) {
+    if (existente.passwordHash !== passwordHash) {
+      return res.status(401).json({ error: "Contraseña incorrecta" });
+    }
+    console.log("Login existente:", existente.username);
+    return res.json({ ok: true, username: existente.username, rol: existente.rol });
   }
 
-  guardarUsuarios(filtrados);
-  res.json({ mensaje: `Usuario "${usuarioObjetivo}" eliminado` });
-});
+  const nuevo = {
+    id: Date.now(),
+    username,
+    rol,
+    passwordHash,
+    creadoEn: new Date().toISOString()
+  };
 
-// Resetear todos los usuarios (DELETE y POST /reset)
-app.delete('/api/usuarios', (req, res) => {
-  res.json(ejecutarResetUsuarios());
-});
+  usuarios.push(nuevo);
+  guardarUsuarios(usuarios);
+  console.log("Usuario guardado en usuarios.json:", nuevo.username);
 
-app.post('/api/usuarios/reset', (req, res) => {
-  res.json(ejecutarResetUsuarios());
+  return res.status(201).json({ ok: true, username: nuevo.username, rol: nuevo.rol });
 });
 
 app.listen(PORT, () => {
-  console.log(`API corriendo en http://localhost:${PORT}`);
+  leerUsuarios();
+  console.log(`Servidor activo en http://localhost:${PORT}`);
+  console.log(`Guardando en: ${DB_PATH}`);
 });
